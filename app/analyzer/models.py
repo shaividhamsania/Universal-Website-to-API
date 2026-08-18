@@ -33,5 +33,6 @@ class PageAnalysis:       #This class describes an entire webpage
 
     headings: list = field(default_factory=list)
     paragraphs: list = field(default_factory=list)
+    text_elements: list = field(default_factory=list)
 
     images: list = field(default_factory=list)

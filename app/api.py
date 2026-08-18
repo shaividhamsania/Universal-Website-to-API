@@ -2,6 +2,7 @@ from fastapi import FastAPI
 
 from app.analyzer.analyzer import analyze_page
 from app.ai.planner import generate_workflow
+from app.executor.executor import execute_workflow
 
 #Import extraction functions that contain Playwright automation logic for each supported website
 from app.extractors.wikipedia import search_wikipedia
@@ -68,6 +69,7 @@ def plan(
     )
     #the above function returns a json format of workflow steps and gets stored in workflow
 
-    return {
-        "workflow": workflow      #workflow is returned
-    }
+    print(workflow) #DEBUGGING STEP
+    result= execute_workflow(workflow)
+
+    return result
